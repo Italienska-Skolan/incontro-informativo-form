@@ -1,0 +1,4 @@
+*.gs
+CLAUDE.md
+.claude/
+.DS_Store

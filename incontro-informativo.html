@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Incontro informativo / Informationsmöte — Italienska Skolan Stockholm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Brand tokens — identical to the pre-iscrizioni / Scuola del Sabato forms. */
+  :root {
+    --isk-navy:      #20325C;
+    --isk-blue:      #4060A8;
+    --isk-red:       #D33A3A;
+    --isk-band-ink:  #2E4880;
+    --isk-band-bg:   #E9F1FB;
+    --isk-bg:        #F3F6FB;
+    --isk-surface:   #FFFFFF;
+    --isk-text:      #20325C;
+    --isk-muted:     #5C6678;
+    --isk-border:    #D5DEEC;
+    --isk-error:     #D33A3A;
+    --isk-radius:    12px;
+    --font-head: 'Poppins', 'Raleway', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Raleway', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--isk-bg);
+    color: var(--isk-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .pi-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 80px; }
+
+  .pi-back {
+    display: inline-block; margin-bottom: 14px; color: var(--isk-blue);
+    text-decoration: none; font-size: 14px; font-weight: 600;
+  }
+  .pi-back:hover { text-decoration: underline; }
+  .pi-banner {
+    background: var(--isk-band-bg);
+    border-radius: var(--isk-radius);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .pi-banner img.logo { height: 56px; width: auto; }
+  .pi-banner h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--isk-band-ink);
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .pi-section {
+    background: var(--isk-surface);
+    border: 1px solid var(--isk-border);
+    border-radius: var(--isk-radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .pi-section > h2 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    color: var(--isk-navy);
+    font-size: 20px;
+    margin: 0 0 12px;
+  }
+
+  /* Event details card */
+  .pi-event { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 15px; }
+  .pi-event dt { font-weight: 700; color: var(--isk-navy); }
+  .pi-event dd { margin: 0; }
+  .pi-event-note { margin: 14px 0 0; font-size: 14px; color: var(--isk-muted); }
+
+  .pi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .pi-field { display: flex; flex-direction: column; margin-bottom: 16px; }
+  .pi-field.full { grid-column: 1 / -1; }
+  .pi-field label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--isk-text);
+  }
+  .pi-field label .req, .pi-legend .req { color: var(--isk-red); margin-left: 2px; }
+  .pi-field .hint { color: var(--isk-muted); font-size: 13px; margin-top: 4px; }
+  .pi-field input[type="text"],
+  .pi-field input[type="email"],
+  .pi-field input[type="tel"],
+  .pi-field select {
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 10px 12px;
+    border: 1px solid var(--isk-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--isk-text);
+    width: 100%;
+  }
+  .pi-field input:focus,
+  .pi-field select:focus {
+    outline: none;
+    border-color: var(--isk-blue);
+    box-shadow: 0 0 0 3px rgba(58, 77, 166, 0.15);
+  }
+  .pi-field.invalid input[type="text"],
+  .pi-field.invalid input[type="email"],
+  .pi-field.invalid input[type="tel"] { border-color: var(--isk-error); }
+  .pi-error { color: var(--isk-error); font-size: 13px; margin-top: 4px; display: none; }
+  .pi-field.invalid .pi-error { display: block; }
+
+  .pi-legend { font-weight: 600; font-size: 14px; margin: 0 0 8px; }
+  .pi-years { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pi-years label {
+    display: flex; align-items: center; gap: 8px; margin: 0; cursor: pointer;
+    font-weight: 500; font-size: 15px;
+    border: 1px solid var(--isk-border); border-radius: 8px; padding: 9px 14px; background: #fff;
+  }
+  .pi-years label:has(input:checked) { border-color: var(--isk-blue); background: var(--isk-band-bg); }
+  .pi-field.invalid .pi-years label { border-color: var(--isk-error); }
+
+  .pi-info-note {
+    background: var(--isk-band-bg); border: 1px solid #C5D8F0; color: var(--isk-band-ink);
+    border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.5;
+  }
+  .pi-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 400 !important; cursor: pointer; }
+  .pi-consent input { margin-top: 3px; }
+
+  .pi-btn {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 8px;
+    padding: 12px 22px;
+    cursor: pointer;
+    border: none;
+  }
+  .pi-btn-primary { background: var(--isk-blue); color: #fff; }
+  .pi-btn-primary:hover { filter: brightness(1.08); }
+  .pi-btn[disabled] { opacity: .55; cursor: not-allowed; }
+  .pi-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .pi-form-status { margin-top: 16px; font-size: 14px; }
+  .pi-form-status.err { color: var(--isk-error); }
+
+  .pi-lang { display: flex; justify-content: flex-end; gap: 6px; margin: -6px 0 14px; }
+  .pi-lang button {
+    font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--isk-border); background: #fff; color: var(--isk-blue);
+    border-radius: 999px; padding: 5px 14px;
+  }
+  .pi-lang button[aria-pressed="true"] { background: var(--isk-blue); border-color: var(--isk-blue); color: #fff; }
+
+  @media (max-width: 640px) {
+    .pi-grid { grid-template-columns: 1fr; }
+    .pi-banner h1 { font-size: 20px; }
+    .pi-event { grid-template-columns: 1fr; gap: 0; }
+    .pi-event dd { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="pi-wrap">
+
+  <a class="pi-back" href="https://www.italienskaskolan.se/" data-i18n="back">← Torna a italienskaskolan.se</a>
+
+  <div class="pi-lang" role="group" aria-label="Lingua / Språk">
+    <button type="button" data-lang-btn="it" aria-pressed="true">Italiano</button>
+    <button type="button" data-lang-btn="sv" aria-pressed="false">Svenska</button>
+  </div>
+
+  <div class="pi-banner">
+    <img class="logo" src="logo-italienska-skolan.png" alt="Italienska Skolan Stockholm"
+         onerror="this.style.display='none'" />
+    <h1 data-i18n="title">Incontro informativo</h1>
+  </div>
+
+  <!-- EVENT DETAILS -->
+  <div class="pi-section">
+    <h2 data-i18n="eventTitle">Conferma la tua partecipazione</h2>
+    <dl class="pi-event">
+      <dt data-i18n="whenLbl">Quando</dt><dd data-i18n="whenVal">Sabato 5 dicembre, ore 10:20–11:20</dd>
+      <dt data-i18n="whereLbl">Dove</dt><dd data-i18n="whereVal">Luntmakargatan 101, terzo piano, auditorium (sede della Scuola del Sabato)</dd>
+    </dl>
+    <p class="pi-event-note" data-i18n="eventNote">Offriremo caffè e tè.</p>
+  </div>
+
+  <form id="pi-form" novalidate>
+    <div class="pi-section">
+      <h2 data-i18n="yourDetails">I vostri dati</h2>
+      <div class="pi-grid">
+        <div class="pi-field">
+          <label for="f-first" data-i18n="firstName">Nome del genitore <span class="req">*</span></label>
+          <input type="text" id="f-first" name="first_name" autocomplete="given-name" required />
+          <div class="pi-error" data-i18n="errRequired">Campo obbligatorio.</div>
+        </div>
+        <div class="pi-field">
+          <label for="f-last" data-i18n="lastName">Cognome del genitore <span class="req">*</span></label>
+          <input type="text" id="f-last" name="last_name" autocomplete="family-name" required />
+          <div class="pi-error" data-i18n="errRequired">Campo obbligatorio.</div>
+        </div>
+        <div class="pi-field">
+          <label for="f-email" data-i18n="email">Email <span class="req">*</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email" required placeholder="nome@esempio.com" data-i18n-ph="phEmail" />
+          <div class="pi-error" data-i18n="errEmail">Inserisci un'email valida.</div>
+        </div>
+        <div class="pi-field">
+          <label for="f-phone" data-i18n="phone">Numero di telefono <span class="req">*</span></label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="070 123 45 67" />
+          <div class="pi-error" data-i18n="errPhone">Inserisci un numero di telefono valido.</div>
+        </div>
+
+        <div class="pi-field full" id="f-years-field">
+          <p class="pi-legend" data-i18n="years">Anno di nascita del bambino / dei bambini <span class="req">*</span></p>
+          <div class="pi-years" id="f-years"></div>
+          <div class="hint" data-i18n="yearsHint">Se avete più bambini, selezionate tutti gli anni.</div>
+          <div class="pi-error" data-i18n="errYears">Seleziona almeno un anno.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pi-section">
+      <h2 data-i18n="gdprTitle">Trattamento dei dati personali (GDPR)</h2>
+      <div class="pi-info-note" data-i18n="gdprText"></div>
+      <div class="pi-field full" style="margin-top:16px">
+        <label class="pi-consent">
+          <input type="checkbox" name="consent" required />
+          <span data-i18n="consentText"></span>
+        </label>
+        <div class="pi-error" data-i18n="errConsent">È necessario il consenso per procedere.</div>
+      </div>
+
+      <div class="pi-actions">
+        <button type="submit" class="pi-btn pi-btn-primary" id="pi-submit" data-i18n="submit">Conferma la partecipazione</button>
+      </div>
+      <div class="pi-form-status" id="pi-status" role="status"></div>
+    </div>
+  </form>
+</div>
+
+<script>
+/* ===================================================================== CONFIG */
+const PI_CONFIG = {
+  // Apps Script web-app /exec URL (doPost). Paste after deploying Code.gs.
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbx-Wkws6R2NzhxOtL5fiLOTg85UuTS9Q9QJTIoFO69Cagy9km_Q4OCfUBD8qaf1CKI/exec',
+  thankYouUrl: 'grazie.html',
+};
+
+/* Birth-year options. The canonical Italian label is what gets stored in the Sheet. */
+const YEARS = [
+  { id: '2018-', it: '2018 o prima', sv: '2018 eller tidigare' },
+  { id: '2019',  it: '2019',         sv: '2019' },
+  { id: '2020',  it: '2020',         sv: '2020' },
+  { id: '2021',  it: '2021',         sv: '2021' },
+  { id: '2022+', it: '2022 o dopo',  sv: '2022 eller senare' },
+];
+
+const I18N = {
+  it: {
+    back: '← Torna a italienskaskolan.se',
+    title: 'Incontro informativo',
+    eventTitle: 'Conferma la vostra partecipazione',
+    whenLbl: 'Quando', whenVal: 'Sabato 5 dicembre, ore 10:20–11:20',
+    whereLbl: 'Dove', whereVal: 'Luntmakargatan 101, terzo piano, auditorium (sede della Scuola del Sabato)',
+    eventNote: 'Offriremo caffè e tè.',
+    yourDetails: 'I vostri dati',
+    firstName: 'Nome del genitore <span class="req">*</span>',
+    lastName: 'Cognome del genitore <span class="req">*</span>',
+    email: 'Email <span class="req">*</span>',
+    phEmail: 'nome@esempio.com',
+    phone: 'Numero di telefono <span class="req">*</span>',
+    years: 'Anno di nascita del bambino / dei bambini <span class="req">*</span>',
+    yearsHint: 'Se avete più bambini, selezionate tutti gli anni.',
+    gdprTitle: 'Trattamento dei dati personali (GDPR)',
+    gdprText: 'Utilizzeremo questi dati solo per organizzare l’incontro informativo e per contattarvi in merito a Italienska Skolan Stockholm. Ogni trattamento dei dati personali avviene in conformità al Regolamento generale sulla protezione dei dati (GDPR).',
+    consentText: 'Acconsento al trattamento dei dati personali secondo l’informativa sulla privacy di Italienska Skolan Stockholm (GDPR). <span class="req">*</span>',
+    submit: 'Conferma la partecipazione',
+    submitting: 'Invio in corso…',
+    errRequired: 'Campo obbligatorio.',
+    errEmail: 'Inserisci un’email valida.',
+    errPhone: 'Inserisci un numero di telefono valido.',
+    errYears: 'Seleziona almeno un anno.',
+    errConsent: 'È necessario il consenso per procedere.',
+    submitError: 'Si è verificato un errore durante l’invio. Riprovate o scrivete a info@italienskaskolan.se.',
+  },
+  sv: {
+    back: '← Tillbaka till italienskaskolan.se',
+    title: 'Informationsmöte',
+    eventTitle: 'Anmäl er till mötet',
+    whenLbl: 'När', whenVal: 'Lördag 5 december, kl. 10.20–11.20',
+    whereLbl: 'Var', whereVal: 'Luntmakargatan 101, våning 3, aulan (i lördagsskolans lokaler)',
+    eventNote: 'Vi bjuder på kaffe och te.',
+    yourDetails: 'Era uppgifter',
+    firstName: 'Vårdnadshavarens förnamn <span class="req">*</span>',
+    lastName: 'Vårdnadshavarens efternamn <span class="req">*</span>',
+    email: 'E-post <span class="req">*</span>',
+    phEmail: 'namn@exempel.se',
+    phone: 'Telefonnummer <span class="req">*</span>',
+    years: 'Barnets / barnens födelseår <span class="req">*</span>',
+    yearsHint: 'Om ni har flera barn, välj alla födelseår.',
+    gdprTitle: 'Behandling av personuppgifter (GDPR)',
+    gdprText: 'Vi använder uppgifterna endast för att organisera informationsmötet och för att kontakta er om Italienska Skolan Stockholm. All behandling av personuppgifter sker i enlighet med dataskyddsförordningen (GDPR).',
+    consentText: 'Jag godkänner behandlingen av personuppgifter enligt Italienska Skolan Stockholms integritetspolicy (GDPR). <span class="req">*</span>',
+    submit: 'Skicka anmälan',
+    submitting: 'Skickar…',
+    errRequired: 'Obligatoriskt fält.',
+    errEmail: 'Ange en giltig e-postadress.',
+    errPhone: 'Ange ett giltigt telefonnummer.',
+    errYears: 'Välj minst ett födelseår.',
+    errConsent: 'Samtycke krävs för att fortsätta.',
+    submitError: 'Ett fel uppstod när anmälan skickades. Försök igen eller skriv till info@italienskaskolan.se.',
+  },
+};
+
+/* ===================================================================== */
+let LANG = 'it';
+const t = (k) => (I18N[LANG][k] != null ? I18N[LANG][k] : I18N.it[k]);
+const form = document.getElementById('pi-form');
+const yearsEl = document.getElementById('f-years');
+
+YEARS.forEach((y) => {
+  const label = document.createElement('label');
+  label.innerHTML = '<input type="checkbox" name="year" value="' + y.id + '" /><span data-year-opt="' + y.id + '"></span>';
+  yearsEl.appendChild(label);
+});
+yearsEl.addEventListener('change', () => document.getElementById('f-years-field').classList.remove('invalid'));
+
+function applyLanguage() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  document.querySelectorAll('[data-year-opt]').forEach((el) => {
+    el.textContent = YEARS.find((y) => y.id === el.getAttribute('data-year-opt'))[LANG];
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.langBtn === LANG)));
+  document.title = (LANG === 'sv' ? 'Informationsmöte' : 'Incontro informativo') + ' — Italienska Skolan Stockholm';
+}
+
+document.querySelectorAll('[data-lang-btn]').forEach((b) => b.addEventListener('click', () => {
+  LANG = b.dataset.langBtn === 'sv' ? 'sv' : 'it';
+  applyLanguage();
+}));
+
+/* Clear a field's error as soon as the user fixes it. */
+form.addEventListener('input', (e) => { const f = e.target.closest('.pi-field'); if (f) f.classList.remove('invalid'); });
+
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+// Loose phone check: digits, spaces, +, -, (), at least 7 digits. Swedish and Italian numbers both pass.
+const phoneOk = (v) => /^[+\d\s\-().\/]+$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7;
+
+function validate() {
+  let first = null;
+  const bad = (el) => { el.closest('.pi-field').classList.add('invalid'); first = first || el; };
+  form.querySelectorAll('.pi-field.invalid').forEach((f) => f.classList.remove('invalid'));
+
+  if (!form.first_name.value.trim()) bad(form.first_name);
+  if (!form.last_name.value.trim()) bad(form.last_name);
+  if (!emailOk(form.email.value)) bad(form.email);
+  if (!phoneOk(form.phone.value)) bad(form.phone);
+  if (!form.querySelector('input[name="year"]:checked')) bad(yearsEl.querySelector('input'));
+  if (!form.consent.checked) bad(form.consent);
+
+  if (first) {
+    first.closest('.pi-field').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
+  return true;
+}
+
+function setStatus(msg, kind) {
+  const el = document.getElementById('pi-status');
+  el.textContent = msg;
+  el.className = 'pi-form-status ' + (kind || '');
+}
+
+function buildPayload() {
+  const ids = Array.from(form.querySelectorAll('input[name="year"]:checked')).map((c) => c.value);
+  return {
+    formLanguage: LANG,
+    firstName: form.first_name.value.trim(),
+    lastName: form.last_name.value.trim(),
+    email: form.email.value.trim(),
+    phone: form.phone.value.trim(),
+    birthYears: ids.map((id) => YEARS.find((y) => y.id === id).it),   // canonical Italian labels
+    consent: form.consent.checked,
+    submittedAt: new Date().toISOString(),
+  };
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  setStatus('', '');
+  if (!validate()) return;
+
+  const btn = document.getElementById('pi-submit');
+  btn.disabled = true;
+  btn.textContent = t('submitting');
+  const payload = buildPayload();
+
+  try {
+    if (!PI_CONFIG.appsScriptUrl || PI_CONFIG.appsScriptUrl.startsWith('PASTE_')) {
+      console.log('Payload (backend not configured yet):', payload);
+      throw new Error('Backend non ancora configurato — payload nella console del browser');
+    }
+    const res = await fetch(PI_CONFIG.appsScriptUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // avoids a CORS preflight
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Errore sconosciuto');
+    try { sessionStorage.setItem('piLang', LANG); } catch (err) {}
+    window.location.href = PI_CONFIG.thankYouUrl + '?lang=' + encodeURIComponent(LANG);
+  } catch (err) {
+    console.error(err);
+    setStatus(t('submitError') + ' (' + err.message + ')', 'err');
+    btn.disabled = false;
+    btn.textContent = t('submit');
+  }
+});
+
+// Language from ?lang=sv (the Swedish link in the invitation email uses it), else Italian.
+LANG = new URLSearchParams(location.search).get('lang') === 'sv' ? 'sv' : 'it';
+applyLanguage();
+</script>
+</body>
+</html>
